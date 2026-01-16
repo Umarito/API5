@@ -13,6 +13,9 @@ public class TransactionService(ApplicationDBContext applicationDBContext,ILogge
             var conn = _context.Connection();
             var query = "insert into transactions(category_id,amount,account_id) values(@c_id,@amount,@acc_id);";
             var res = await conn.ExecuteAsync(query,new{c_id = transaction.CategoryId,amount = transaction.Amount,acc_id = transaction.AccountId});
+            return res==0
+            ? new Response<string>(System.Net.HttpStatusCode.InternalServerError,"Couldn't deposit")
+            : new Response<string>(System.Net.HttpStatusCode.OK,"Deposited");
         }
         catch(Exception ex)
         {
@@ -28,6 +31,9 @@ public class TransactionService(ApplicationDBContext applicationDBContext,ILogge
             var conn = _context.Connection();
             var query = "insert into transactions(category_id,amount,account_id) values(@c_id,@amount,@acc_id);";
             var res = await conn.ExecuteAsync(query,new{c_id = transaction.CategoryId,amount = transaction.Amount,acc_id = transaction.AccountId});
+             return res==0
+            ? new Response<string>(System.Net.HttpStatusCode.InternalServerError,"Couldn't deposit")
+            : new Response<string>(System.Net.HttpStatusCode.OK,"Deposited");
         }
         catch(Exception ex)
         {
